@@ -1,0 +1,254 @@
+:root {
+    --primary: #009688;       /* Teal */
+    --primary-dark: #00796b;
+    --accent: #ff6f00;        /* Deep Orange */
+    --accent-hover: #e65100;
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-dark: #2c3e50;
+    --text-light: #95a5a6;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+}
+
+/* --- Modern Navbar --- */
+.navbar {
+    background: var(--card-bg);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 25px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+.nav-icon { margin-right: 5px; }
+
+/* --- Hero Section (New!) --- */
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+    border-radius: 0 0 50% 50% / 4rem; /* Curved bottom */
+    margin-bottom: 3rem;
+}
+
+.hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+.hero p { font-size: 1.1rem; opacity: 0.9; }
+
+/* --- Cards --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding-bottom: 4rem;
+}
+
+./* ... inside main.css ... */
+
+.product-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+
+
+.product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-img { transform: scale(1.05); }
+
+.product-info { padding: 20px; text-align: center; }
+.product-info h3 { font-size: 1.2rem; margin-bottom: 5px; color: var(--text-dark); }
+.product-info p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px; min-height: 40px;}
+
+.price-tag {
+    display: inline-block;
+    background: #e0f2f1;
+    color: var(--primary-dark);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 150, 136, 0.3);
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 150, 136, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, var(--accent), var(--accent-hover));
+    color: white;
+}
+
+.btn-outline {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+.btn-outline:hover { background: var(--primary); color: white; }
+
+/* --- Forms & Tables --- */
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+}
+
+input:focus { border-color: var(--primary); outline: none; }
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Space between rows */
+}
+
+th { text-align: left; padding: 15px; color: var(--text-light); font-weight: 600; }
+td { background: white; padding: 15px; }
+tr td:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+tr td:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+
+/* --- Premium Tables --- */
+.table-container {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-radius: 10px;
+    overflow: hidden; /* Ensures header corners are rounded */
+    background: white;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Prevents squishing on small screens */
+}
+
+th {
+    background-color: var(--primary);
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding: 18px 20px;
+    font-weight: 600;
+}
+
+td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+/* Zebra Striping */
+tr:nth-child(even) { background-color: #f9fbfb; }
+
+/* Hover Effect */
+tr:hover { background-color: #e0f2f1; transition: background 0.2s; }
+
+/* Remove border from last row */
+tr:last-of-type td { border-bottom: 2px solid var(--primary); }
+
+/* --- Action Icon Buttons (Small) --- */
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin: 0 3px;
+    transition: transform 0.2s;
+}
+.btn-icon:hover { transform: scale(1.2); }
+
+.btn-edit { background: #e3f2fd; color: #1976d2; }
+.btn-delete { background: #ffebee; color: #c62828; }
+
+/* ... existing css ... */
+
+/* New Admin Button Style */
+.btn-admin {
+    background-color: #607d8b; /* Blue Grey */
+    color: white;
+    box-shadow: 0 4px 15px rgba(96, 125, 139, 0.3);
+}
+
+.btn-admin:hover {
+    background-color: #455a64; /* Darker Blue Grey */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(96, 125, 139, 0.4);
+}
